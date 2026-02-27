@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZZSTC_STUD_ADM_1313'
+@MappingRole: true
+define role ZZSTC_STUD_ADM_1313 {
+  grant select on ZZSTC_STUD_ADM_1313
+  where INHERITING CONDITIONS FROM ENTITY ZZSTR_STUD_ADM_1313 REPLACING { ROOT WITH _BaseEntity };
+}

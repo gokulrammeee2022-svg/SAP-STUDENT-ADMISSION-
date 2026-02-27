@@ -1,0 +1,56 @@
+managed implementation in class ZZSTBP_R_STUD_ADM_1313 unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZZSTR_STUD_ADM_1313 alias ZzstrStudAdm1313
+persistent table ZSTUD_ADM_13
+extensible
+draft table ZZSTSTD_ADM_D13
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   StudentID;
+
+  field ( readonly )
+   LocalCreatedBy,
+   LocalCreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( readonly : update )
+   StudentID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZSTUD_ADM_13 corresponding extensible
+  {
+    StudentID = STUDENT_ID;
+    FirstName = FIRST_NAME;
+    LastName = LAST_NAME;
+    CourseID = COURSE_ID;
+    CourseName = COURSE_NAME;
+    DeptName = DEPT_NAME;
+    CukyField = CUKY_FIELD;
+    TotalFees = TOTAL_FEES;
+    FeesPaid = FEES_PAID;
+    BalanceFees = BALANCE_FEES;
+    LocalCreatedBy = LOCAL_CREATED_BY;
+    LocalCreatedAt = LOCAL_CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}

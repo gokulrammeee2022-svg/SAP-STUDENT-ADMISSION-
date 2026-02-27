@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZZSTC_STUD_ADM_1313'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZZSTC_STUD_ADM_1313'
+  }
+}
+define service ZZSTUI_STUD_ADM_13_O413 provider contracts odata_v4_ui {
+  expose ZZSTC_STUD_ADM_1313;
+}
